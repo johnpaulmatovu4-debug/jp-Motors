@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JP MOTORS Vehicle Gallery | Premium Cars Kampala">
+
+    <title>JP MOTORS | Vehicle Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* GALLERY HEADER */
+
+        .gallery-header {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .gallery-header h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-header span {
+            color: #9a7737;
+        }
+
+        .gallery-header p {
+            color: #666;
+        }
+
+        /* BRAND FILTERS */
+
+        .brand-filters {
+            text-align: center;
+            margin: 20px 0 35px;
+        }
+
+        .brand-filters a {
+            display: inline-block;
+            padding: 11px 20px;
+            margin: 5px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .brand-filters a:hover,
+        .brand-filters a.active {
+            background: #9a7737;
+            color: white;
+        }
+
+        /* VEHICLE GRID */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin: 30px 0 50px;
+        }
+
+        /* VEHICLE CARDS */
+
+        .vehicle-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            transition: 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .vehicle-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vehicle-info {
+            padding: 20px;
+        }
+
+        .vehicle-info h3 {
+            color: #9a7737;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-info p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .vehicle-info .price {
+            font-weight: bold;
+            color: #111;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .vehicle-info a {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 10px 18px;
+            margin-top: 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .vehicle-info a:hover {
+            background: #9a7737;
+        }
+
+        .no-vehicles {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+
+        /* NAVIGATION DROPDOWN */
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 190px;
+            background: #111;
+            border-top: 3px solid #9a7737;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            color: white;
+            padding: 13px 16px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #9a7737;
+            color: white;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media screen and (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .dropdown-menu {
+                position: static;
+                width: 100%;
+            }
+
+            .gallery-header h2 {
+                font-size: 25px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+
+            .brand-filters a {
+                padding: 9px 13px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>
+        JP MOTORS
+        <span>Your Destination for Quality Cars</span>
+    </h1>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="inventory.html">Inventory</a>
+
+        <!-- CATEGORIES DROPDOWN -->
+
+        <div class="dropdown">
+
+            <a href="#"
+               class="dropdown-toggle"
+               onclick="toggleDropdown(event)"
+               aria-haspopup="true"
+               aria-expanded="false">
+
+                Categories ▼
+
+            </a>
+
+            <div class="dropdown-menu" id="categoryDropdown">
+
+                <a href="gallery.html?brand=benz">BENZ</a>
+
+                <a href="gallery.html?brand=bmw">BMW</a>
+
+                <a href="gallery.html?brand=land-rover">LAND ROVER</a>
+
+                <a href="gallery.html?brand=toyota">TOYOTA</a>
+
+            </div>
+
+        </div>
+
+        <a href="financing.html">Financing</a>
+
+        <a href="importation.html">Importation</a>
+
+        <a href="services.html">Services</a>
+
+        <a href="about.html">About Us</a>
+
+        <a href="faq.html">FAQs</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <!-- GALLERY INTRODUCTION -->
+
+    <section class="gallery-header">
+
+        <p style="color:#9a7737;font-weight:800;letter-spacing:2px;text-transform:uppercase;">
+
+            JP MOTORS VEHICLE COLLECTION
+
+        </p>
+
+        <h2>Explore Our <span>Vehicle Gallery</span></h2>
+
+        <p>
+            Discover quality vehicles selected for comfort,
+            performance, reliability and style.
+        </p>
+
+    </section>
+
+
+    <!-- BRAND FILTER BUTTONS -->
+
+    <section>
+
+        <div class="brand-filters">
+
+            <a href="gallery.html" data-brand="all">ALL VEHICLES</a>
+
+            <a href="gallery.html?brand=benz" data-brand="benz">BENZ</a>
+
+            <a href="gallery.html?brand=bmw" data-brand="bmw">BMW</a>
+
+            <a href="gallery.html?brand=land-rover" data-brand="land-rover">LAND ROVER</a>
+
+            <a href="gallery.html?brand=toyota" data-brand="toyota">TOYOTA</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- VEHICLE GALLERY -->
+
+    <section>
+
+        <h2 id="brandTitle">ALL VEHICLES</h2>
+
+        <div class="gallery-grid" id="galleryGrid">
+
+
+            <!-- ========================= -->
+            <!-- BENZ VEHICLES -->
+            <!-- ========================= -->
+
+            <div class="vehicle-card" data-brand="benz">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\gle1.jpg" alt="Mercedes Benz GLE" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Mercedes Benz GLE</h3>
+
+                    <p>
+                        Luxury SUV offering comfort,
+                        advanced technology and exceptional performance.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="benz">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\c-class.jpg" alt="Mercedes Benz C Class" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Mercedes Benz C Class</h3>
+
+                    <p>
+                        Elegant luxury sedan with modern styling
+                        and a comfortable interior.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="benz">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\g-wagon1.jpg" alt="Mercedes Benz G Wagon" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Mercedes Benz G Wagon</h3>
+
+                    <p>
+                        Premium SUV combining luxury,
+                        strength and distinctive styling.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- BMW VEHICLES -->
+            <!-- ========================= -->
+
+            <div class="vehicle-card" data-brand="bmw">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\bmw-x5.jpg" alt="BMW X5" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>BMW X5</h3>
+
+                    <p>
+                        Premium SUV with outstanding comfort,
+                        technology and driving performance.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="bmw">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\bmw-x31.jpg" alt="BMW 3 Series" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>BMW 3 Series</h3>
+
+                    <p>
+                        Stylish sports sedan designed
+                        for performance and everyday comfort.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="bmw">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\bmw-x6.jpg" alt="BMW X6" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>BMW X6</h3>
+
+                    <p>
+                        Modern luxury SUV featuring
+                        sporty design and premium comfort.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- LAND ROVER VEHICLES -->
+            <!-- ========================= -->
+
+            <div class="vehicle-card" data-brand="land-rover">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\sport.jpg" alt="Range Rover Sport" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Range Rover Sport</h3>
+
+                    <p>
+                        Luxury SUV offering powerful performance
+                        and refined comfort.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="land-rover">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\rover.jpg" alt="Range Rover Vogue" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Range Rover Vogue</h3>
+
+                    <p>
+                        Sophisticated luxury SUV with
+                        exceptional interior comfort.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="land-rover">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\rover discovery.jpg" alt="Land Rover Discovery" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Land Rover Discovery</h3>
+
+                    <p>
+                        Versatile SUV designed for
+                        family comfort and adventure.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- TOYOTA VEHICLES -->
+            <!-- ========================= -->
+
+            <div class="vehicle-card" data-brand="toyota">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\cruiser.jpg"" alt="Toyota Land Cruiser" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Toyota Land Cruiser</h3>
+
+                    <p>
+                        Powerful and reliable SUV
+                        designed for different driving conditions.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="toyota">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\prado.jpg" alt="Toyota Prado" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Toyota Prado</h3>
+
+                    <p>
+                        Comfortable and capable SUV
+                        with excellent versatility.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="vehicle-card" data-brand="toyota">
+
+                <img src="C:\Users\User\Desktop\jp CW2\imagez\harryer.jpg" alt="Toyota Harrier" loading="lazy">
+
+                <div class="vehicle-info">
+
+                    <h3>Toyota Harrier</h3>
+
+                    <p>
+                        Modern crossover SUV combining
+                        comfort, style and practicality.
+                    </p>
+
+                    <p class="price">Price: Contact Us</p>
+
+                    <a href="contact.html">Enquire Now</a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- NO VEHICLES MESSAGE -->
+
+        <p class="no-vehicles" id="noVehicles" style="display:none;">
+
+            No vehicles available in this category yet.
+
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        &copy; 2026 JP Motors Uganda • Premium vehicles and
+        automotive support • Prices in UGX where stated
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// CATEGORIES DROPDOWN
+
+function toggleDropdown(event) {
+
+    event.preventDefault();
+
+    const dropdown = document.getElementById("categoryDropdown");
+
+    const toggle = document.querySelector(".dropdown-toggle");
+
+    dropdown.classList.toggle("show");
+
+    toggle.setAttribute(
+        "aria-expanded",
+        dropdown.classList.contains("show")
+    );
+
+}
+
+
+// CLOSE DROPDOWN WHEN CLICKING OUTSIDE
+
+window.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".dropdown")) {
+
+        document.getElementById("categoryDropdown")
+            .classList.remove("show");
+
+        document.querySelector(".dropdown-toggle")
+            .setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+
+// VEHICLE CATEGORY FILTER
+
+const params = new URLSearchParams(window.location.search);
+
+const selectedBrand = params.get("brand");
+
+const brandNames = {
+
+    "benz": "BENZ VEHICLES",
+
+    "bmw": "BMW VEHICLES",
+
+    "land-rover": "LAND ROVER VEHICLES",
+
+    "toyota": "TOYOTA VEHICLES"
+
+};
+
+
+// GET ALL VEHICLE CARDS
+
+const vehicleCards = document.querySelectorAll(".vehicle-card");
+
+const brandTitle = document.getElementById("brandTitle");
+
+const noVehicles = document.getElementById("noVehicles");
+
+let visibleVehicles = 0;
+
+
+// FILTER VEHICLES
+
+vehicleCards.forEach(function(card) {
+
+    const cardBrand = card.getAttribute("data-brand");
+
+    if (!selectedBrand || selectedBrand === "all") {
+
+        card.style.display = "block";
+
+        visibleVehicles++;
+
+    }
+
+    else if (cardBrand === selectedBrand) {
+
+        card.style.display = "block";
+
+        visibleVehicles++;
+
+    }
+
+    else {
+
+        card.style.display = "none";
+
+    }
+
+});
+
+
+// UPDATE PAGE HEADING
+
+if (selectedBrand && brandNames[selectedBrand]) {
+
+    brandTitle.textContent = brandNames[selectedBrand];
+
+}
+
+else {
+
+    brandTitle.textContent = "ALL VEHICLES";
+
+}
+
+
+// SHOW MESSAGE IF NO VEHICLES
+
+if (visibleVehicles === 0) {
+
+    noVehicles.style.display = "block";
+
+}
+
+
+// HIGHLIGHT ACTIVE CATEGORY
+
+document.querySelectorAll(".brand-filters a").forEach(function(link) {
+
+    const linkBrand = link.getAttribute("data-brand");
+
+    if ((!selectedBrand && linkBrand === "all") ||
+        selectedBrand === linkBrand) {
+
+        link.classList.add("active");
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

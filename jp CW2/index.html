@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="JP MOTORS | Premium Vehicles Kampala">
+
+    <title>JP MOTORS | Premium Vehicles Kampala</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* NAVIGATION DROPDOWN */
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 190px;
+            background: #111;
+            border-top: 3px solid #9a7737;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            color: white;
+            padding: 13px 16px;
+            transition: 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background: #9a7737;
+            color: white;
+        }
+
+        .dropdown-menu a:focus {
+            background: #9a7737;
+        }
+
+
+        /* FIVE IMAGE CAROUSEL */
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 3px solid #9a7737;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .carousel-track {
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.7);
+            color: #c5a45e;
+            border: 1px solid #9a7737;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 22px;
+            border-radius: 50%;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: #9a7737;
+            color: white;
+        }
+
+        .prev {
+            left: 15px;
+        }
+
+        .next {
+            right: 15px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            background: #aaa;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .carousel-dot.active {
+            background: #c5a45e;
+        }
+
+
+        /* PREMIUM VIDEO SHOWCASE */
+
+        .video-showcase {
+            margin: 65px 0;
+            padding: 65px 35px;
+            background: linear-gradient(135deg, #080808, #191919, #080808);
+            border-radius: 14px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(154,119,55,0.35);
+        }
+
+        .video-showcase::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #9a7737,
+                #d6b66c,
+                #9a7737,
+                transparent
+            );
+        }
+
+        .video-label {
+            color: #c5a45e;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .video-showcase h2 {
+            color: white;
+            font-size: clamp(28px, 4vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .video-showcase h2 span {
+            color: #c5a45e;
+        }
+
+        .video-description {
+            max-width: 680px;
+            margin: 0 auto 35px;
+            color: #c6c6c6;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .video-frame {
+            max-width: 1050px;
+            margin: auto;
+            padding: 8px;
+            background: linear-gradient(
+                135deg,
+                #9a7737,
+                #292929,
+                #c5a45e
+            );
+            border-radius: 13px;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+        }
+
+        .video-frame video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #000;
+            border-radius: 8px;
+        }
+
+        .video-caption {
+            margin-top: 22px;
+            color: #aaa;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .video-caption span {
+            color: #c5a45e;
+            font-weight: bold;
+        }
+
+        .video-bottom-line {
+            width: 65px;
+            height: 3px;
+            background: #9a7737;
+            margin: 25px auto 0;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media screen and (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .dropdown-menu {
+                position: static;
+                width: 100%;
+            }
+
+            .video-showcase {
+                padding: 40px 15px;
+                margin: 40px 0;
+            }
+
+            .video-frame {
+                padding: 5px;
+            }
+
+            .video-description {
+                font-size: 14px;
+            }
+
+            .carousel {
+                height: 250px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>
+        JP MOTORS
+        <span>Your Destination for Quality Cars</span>
+    </h1>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html" aria-current="page">Home</a>
+
+        <a href="inventory.html">Inventory</a>
+
+        <!-- CATEGORIES DROPDOWN -->
+
+        <div class="dropdown">
+
+            <a href="#"
+               class="dropdown-toggle"
+               onclick="toggleDropdown(event)"
+               aria-haspopup="true"
+               aria-expanded="false">
+
+                Categories ▼
+
+            </a>
+
+            <div class="dropdown-menu" id="categoryDropdown">
+
+                <a href="gallery.html">BENZ</a>
+
+                <a href="gallery.html">BMW</a>
+
+                <a href="gallery.html">LAND ROVER</a>
+
+                <a href="gallery.html">TOYOTA</a>
+
+            </div>
+
+        </div>
+
+        <a href="financing.html">Financing</a>
+
+        <a href="importation.html">Importation</a>
+
+        <a href="services.html">Services</a>
+
+        <a href="about.html">About Us</a>
+
+        <a href="faq.html">FAQs</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HOME SECTION -->
+
+    <section id="home">
+
+        <div class="feature-box">
+
+            <div>
+
+                <p style="color:#9a7737;font-weight:800;letter-spacing:2px;text-transform:uppercase;">
+
+                    Premium vehicles • Trusted service
+
+                </p>
+
+                <h2>Drive Your <span>Dream</span> Today</h2>
+
+                <p>
+                    Welcome to JP Motors, your destination for
+                    quality vehicles and practical mobility
+                    solutions in Uganda.
+                </p>
+
+                <p>
+                    From fuel-efficient city cars to capable SUVs
+                    and premium executive vehicles, explore options
+                    for your next journey.
+                </p>
+
+                <a class="cta" href="inventory.html">
+
+                    Explore Our Stock
+
+                </a>
+
+            </div>
+
+
+            <!-- FIVE IMAGE MOVING CAROUSEL -->
+
+            <div class="carousel">
+
+                <div class="carousel-track">
+
+                    <div class="carousel-slide active">
+                        <img src="imagez/logos.jpg" alt="JP Motors showroom">
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="imagez/benz2.jpg" alt="Luxury car">
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="imagez/show2.jpg" alt="Premium vehicle">
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="imagez/bmw2.jpg" alt="SUV vehicle">
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="imagez/show1.jpg" alt="JP Motors vehicle collection">
+                    </div>
+
+                </div>
+
+                <!-- PREVIOUS BUTTON -->
+
+                <button class="carousel-btn prev"
+                        onclick="changeSlide(-1)"
+                        aria-label="Previous image">
+
+                    ❮
+
+                </button>
+
+                <!-- NEXT BUTTON -->
+
+                <button class="carousel-btn next"
+                        onclick="changeSlide(1)"
+                        aria-label="Next image">
+
+                    ❯
+
+                </button>
+
+                <!-- DOTS -->
+
+                <div class="carousel-dots"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PREMIUM VIDEO SHOWCASE SECTION -->
+
+    <section class="video-showcase">
+
+        <p class="video-label">
+
+            THE JP MOTORS EXPERIENCE
+
+        </p>
+
+        <h2>
+
+            Experience Automotive <span>Excellence</span>
+
+        </h2>
+
+        <p class="video-description">
+
+            Discover the world of JP Motors. Explore our premium
+            automotive collection, experience exceptional vehicle
+            quality and see why your next journey starts with us.
+
+        </p>
+
+        <p class="video-caption">
+
+            <span>JP MOTORS</span> &nbsp; | &nbsp;
+            QUALITY • TRUST • EXCELLENCE
+
+        </p>
+
+        <div class="video-bottom-line"></div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-bar">
+
+        <div class="stat-item">
+
+            <h3>Quality</h3>
+
+            <p>Carefully selected vehicles</p>
+
+        </div>
+
+        <div class="stat-item">
+
+            <h3>Clarity</h3>
+
+            <p>Transparent information</p>
+
+        </div>
+
+        <div class="stat-item">
+
+            <h3>Support</h3>
+
+            <p>Guidance throughout</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section>
+
+        <h2>Why Choose <span>JP Motors</span></h2>
+
+        <div class="feature-box">
+
+            <div>
+
+                <h3>Vehicles for Every Journey</h3>
+
+                <p>
+                    Discover vehicles selected for comfort,
+                    reliability and everyday practicality.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Service That Stays With You</h3>
+
+                <p>
+                    Our team can guide you through vehicle
+                    selection, importation enquiries and
+                    after-sales support.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        &copy; 2026 JP Motors Uganda • Premium vehicles and
+        automotive support • Prices in UGX where stated
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* DROPDOWN */
+
+function toggleDropdown(event) {
+
+    event.preventDefault();
+
+    const dropdown = document.getElementById("categoryDropdown");
+
+    const toggle = document.querySelector(".dropdown-toggle");
+
+    dropdown.classList.toggle("show");
+
+    toggle.setAttribute(
+        "aria-expanded",
+        dropdown.classList.contains("show")
+    );
+
+}
+
+
+/* CLOSE DROPDOWN WHEN CLICKING OUTSIDE */
+
+window.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".dropdown")) {
+
+        document.getElementById("categoryDropdown")
+            .classList.remove("show");
+
+        document.querySelector(".dropdown-toggle")
+            .setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+
+/* IMAGE CAROUSEL */
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll(".carousel-slide");
+
+const dotsContainer = document.querySelector(".carousel-dots");
+
+
+/* CREATE DOTS */
+
+slides.forEach((slide, index) => {
+
+    const dot = document.createElement("button");
+
+    dot.classList.add("carousel-dot");
+
+    dot.setAttribute("aria-label", "Go to image " + (index + 1));
+
+    dot.onclick = () => showSlide(index);
+
+    dotsContainer.appendChild(dot);
+
+});
+
+
+const dots = document.querySelectorAll(".carousel-dot");
+
+
+/* SHOW IMAGE */
+
+function showSlide(index) {
+
+    slides[currentSlide].classList.remove("active");
+
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+
+    dots[currentSlide].classList.add("active");
+
+}
+
+
+/* NEXT AND PREVIOUS */
+
+function changeSlide(direction) {
+
+    showSlide(currentSlide + direction);
+
+}
+
+
+/* START CAROUSEL */
+
+showSlide(0);
+
+
+/* AUTOMATIC MOVEMENT EVERY 4 SECONDS */
+
+setInterval(() => {
+
+    changeSlide(1);
+
+}, 4000);
+
+
+</script>
+
+</body>
+
+</html>
